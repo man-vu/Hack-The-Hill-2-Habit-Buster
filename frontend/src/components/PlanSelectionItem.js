@@ -189,9 +189,36 @@ const PlanItem = ({ plan, selectedPlan, handleSelectPlan }) => {
                         <FontAwesomeIcon icon={faBook} className={classes.icon} />
                         Resources
                       </div>
-                      <Typography variant="body2" className={classes.sectionContent}>
-                        {week.resources.join(', ')}
-                      </Typography>
+                      <div className={classes.sectionContent}>
+                        {week.resources.map((resource, rIdx) => (
+                          typeof resource === 'object' ? (
+                            <div key={rIdx} style={{ marginBottom: 8, padding: '4px 0' }}>
+                              <Typography variant="body2" style={{ fontWeight: 'bold' }}>
+                                {resource.name}
+                              </Typography>
+                              {resource.description && (
+                                <Typography variant="caption" color="textSecondary">
+                                  {resource.description}
+                                </Typography>
+                              )}
+                              {resource.type && (
+                                <Typography variant="caption" style={{
+                                  display: 'inline-block',
+                                  marginLeft: 8,
+                                  padding: '1px 6px',
+                                  backgroundColor: '#e3f2fd',
+                                  borderRadius: 4,
+                                  fontSize: '0.7rem'
+                                }}>
+                                  {resource.type}
+                                </Typography>
+                              )}
+                            </div>
+                          ) : (
+                            <Typography key={rIdx} variant="body2">{resource}</Typography>
+                          )
+                        ))}
+                      </div>
 
                       <div className={classes.sectionTitle}>
                         <FontAwesomeIcon icon={faTasks} className={classes.icon} />
